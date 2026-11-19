@@ -1,12 +1,18 @@
-from drafter import *
 from dataclasses import dataclass
-#from FischlFile import *
-#from ArlecchinoFile import *
-#from ClorindeFile import *
-#from KokomiFile import *
-
+from drafter import *
 #from pythonGenshinCharacters import *
 #from mainGenshinCharactersNonDrafter import *
+
+set_website_title("Genshin Database Prototype")
+set_site_information(
+    author="PloopyDopoy",
+    description="Filter through a small (very small) selection of genshin characters!",
+    sources="Thanks to the Drafter docs and my study group.",
+    planning=["plan.pdf", "design.pdf"],
+    links=["https://github.com/your-username/your-repository"]
+)
+hide_debug_information()
+set_website_framed(False)
 
 #Clroinde File
 
@@ -34,11 +40,8 @@ Plunges from mid-air to strike the ground below, damaging opponents along the pa
                    
                    ,"lv9": {"1 hit": "99.3%"
                            ,"2 hit": "94.9%"
-                           ,"3 hit A": "62.8%"
-                           ,"3 hit B": "62.8%"
-                           ,"4 hit A": "42.5%"
-                           ,"4 hit B": "42.5%"
-                           ,"4 hit C": "42.5%"
+                           ,"3 hit": "62.8*2%"
+                           ,"4 hit": "42.5*3%"
                            ,"5 hit": "165.4%"
                            ,"charged attack": "235.4%"
                            ,"charged attack stamina cost": "20"
@@ -170,299 +173,42 @@ clorindeBaseStats = {"hp": {"lv80/90": "12045"
                            ,"lv90/90": "784"
                            ,"lv100/100": "840"}}
 
-clorindePassives = {"Dark-Shattering Flame": """After a nearby party member triggers an Electro-related reaction against an opponent, Electro DMG dealt by Clorinde's Normal Attacks and Last Lightfall will be increased by 20% of Clorinde's ATK for 15s. Max 3 stacks. Each stack is counted independently. The Maximum DMG increase achievable this way for the above attacks is 1,800."""
-                    ,"Lawful Remuneration": """If Clorinde's Bond of Life is equal to or greater than 100% of her Max HP, her CRIT Rate will increase by 10% for 15s whenever her Bond of Life value increases or decreases. Max 2 stacks. Each stack is counted independently.
+clorindePassives = ["""After a nearby party member triggers an Electro-related reaction against an opponent, Electro DMG dealt by Clorinde's Normal Attacks and Last Lightfall will be increased by 20% of Clorinde's ATK for 15s. Max 3 stacks. Each stack is counted independently. The Maximum DMG increase achievable this way for the above attacks is 1,800."""
+                    , """If Clorinde's Bond of Life is equal to or greater than 100% of her Max HP, her CRIT Rate will increase by 10% for 15s whenever her Bond of Life value increases or decreases. Max 2 stacks. Each stack is counted independently.
 Additionally, Hunter's Vigil's Night Vigil state is buffed: While it is active, the percent of healing converted to Bond of Life increases to 100%."""
-                    ,"Night Vigil's Harvest" : """Displays the location of nearby resources unique to Fontaine on the mini-map."""}
+                    , """Displays the location of nearby resources unique to Fontaine on the mini-map."""
+]
 
-clorindeConstellations = {'"From This Day, I Pass the Candle' + "'s " + 'Shadow-Veil" '  : """While Hunter's Vigil's Night Vigil state is active, when Electro DMG from Clorinde's Normal Attacks hit opponents, they will trigger 2 coordinated attacks from a Nightvigil Shade summoned near the hit opponent, each dealing 30% of Clorinde's ATK as Electro DMG.
+clorindeConstellations = ["""While Hunter's Vigil's Night Vigil state is active, when Electro DMG from Clorinde's Normal Attacks hit opponents, they will trigger 2 coordinated attacks from a Nightvigil Shade summoned near the hit opponent, each dealing 30% of Clorinde's ATK as Electro DMG.
 This effect can occur once every 1.2s. DMG dealt this way is considered Normal Attack DMG."""
-                          ,'"Now, As We Face the Perils of the Long Night" ' : """Enhance the Ascension Talent "Dark-Shattering Flame": After a nearby party member triggers an Electro-related reaction against an opponent, Electro DMG dealt by Clorinde's Normal Attacks and Last Lightfall will be increased by 30% of Clorinde's ATK for 15s. Max 3 stacks. Each stack is counted independently. When you have 3 stacks, Clorinde's interruption resistance will be increased. The Maximum DMG increase achievable this way for the above attacks is 2,700.
+                          , """Enhance the Ascension Talent "Dark-Shattering Flame": After a nearby party member triggers an Electro-related reaction against an opponent, Electro DMG dealt by Clorinde's Normal Attacks and Last Lightfall will be increased by 30% of Clorinde's ATK for 15s. Max 3 stacks. Each stack is counted independently. When you have 3 stacks, Clorinde's interruption resistance will be increased. The Maximum DMG increase achievable this way for the above attacks is 2,700.
 You must first unlock the Ascension""" + ' Talent "Dark-Shattering Flame." '
-                          ,'"I Pledge to Remember the Oath of Daylight"' : """Increases the Level of Hunter's Vigil by 3.
+                          , """Increases the Level of Hunter's Vigil by 3.
 Maximum upgrade level is 15."""
-                          ,'"To Enshrine Tears, Life, and Love"' : """When Last Lightfall deals DMG to opponent(s), DMG dealt is increased based on Clorinde's Bond of Life percentage. Every 1% of her current Bond of Life will increase Last Lightfall DMG by 2%. The maximum Last Lightfall DMG increase achievable this way is 200%."""
-                          ,'"Holding Dawn"' +  "'s Coming as My Votive" + '"' : """Increases the Level of Last Lightfall by 3.
+                          , """When Last Lightfall deals DMG to opponent(s), DMG dealt is increased based on Clorinde's Bond of Life percentage. Every 1% of her current Bond of Life will increase Last Lightfall DMG by 2%. The maximum Last Lightfall DMG increase achievable this way is 200%."""
+                          , """Increases the Level of Last Lightfall by 3.
 Maximum upgrade level is 15."""
-                          , '"And So Shall I Never Despair"' : """For 12s after Hunter's Vigil is used, Clorinde's CRIT Rate will be increased by 10%, and her CRIT DMG by 70%.
+                          , """For 12s after Hunter's Vigil is used, Clorinde's CRIT Rate will be increased by 10%, and her CRIT DMG by 70%.
 Additionally, while Night Vigil is active, a Glimbright Shade will appear under specific circumstances, executing an attack that deals 200% of Clorinde's ATK as Electro DMG. DMG dealt this way is considered Normal Attack DMG.
 The Glimbright Shade will appear under the following circumstances:
 · When Clorinde is about to be hit by an attack.
 · When Clorinde uses Impale the Night: Pact.
 1 Glimbright Shade can be summoned in the aforementioned ways every 1s. 6 Shades can be summoned per single Night Vigil duration.
-In addition, while Night Vigil is active, the DMG Clorinde receives is decreased by 80% and her interruption resistance is increased. This effect will disappear after the Night Vigil state ends or 1s after she summons 6 Glimbright Shades."""}
-
-#Clorinde file end
-
-#Fischl File Start
-#fischlFile
-
-fischlNormals = {"name": """Bolts of Downfall"""
-    
-                ,"talent info": '''Normal Attack Performs up to 5 consecutive shots with a bow.
-Charged Attack
-Performs a more precise Aimed Shot with increased DMG.
-While aiming, the dark lightning spirits of Immernachtreich shall heed the call of their Prinzessin and indwell the enchanted arrowhead. When fully indwelt, the Rachsüchtig Blitz shall deal immense Electro DMG.
-
-Plunging Attack
-Fires off a shower of arrows in mid-air before falling and striking the ground, dealing AoE DMG upon impact.'''
-    
-                ,"lv1": {"1 hit": "44.1%"
-                         ,"2 hit": "46.8%"
-                         ,"3 hit": "58.1%"
-                         ,"4 hit": "57.7%"
-                         ,"5 hit": "72.1%"
-                         ,"aimed shot": "43.9%"
-                         ,"fully charged": "124%"
-                         ,"plunge": "56.8%"
-                         ,"low plunge": "114%"
-                         ,"high plunge": "142%" }
-                 
-                 , "lv10": {"1 hit": "87.2%"
-                         ,"2 hit": "92.5%"
-                         ,"3 hit": "115%"
-                         ,"4 hit": "114%"
-                         ,"5 hit": "142%"
-                         ,"aimed shot": "86.7%"
-                         ,"fully charged": "223%"
-                         ,"plunge": "112.3%"
-                         ,"low plunge": "225%"
-                         ,"high plunge": "281%" }}
-
-fischlSkill = {"name": "Nightrider"
-               
-               ,"talent info": """Summons Oz. The night raven forged of darkness and lightning descends upon the land, dealing Electro DMG in a small AoE.
-For the ability's duration, Oz will continuously attack nearby opponents with Freikugel.
-
-Hold to adjust the location Oz will be summoned to.
-Press again any time during the ability's duration to once again summon him to Fischl's side.
-
-"My time is most precious, and I shall not waste it on the likes of you... Go, Oz, fall upon them, and bring down upon them your Rachsüchtig Blitz, that which tears open the long night."
-—Flowers for Princess Fischl (IV): Farewell Frau Welt"""
-               
-               ,"lv1": {"Oz": "88.8%"
-                       ,"Summoning Damage": "115%"
-                       ,"Oz Duration": "10s"
-                       ,"CD": "25s"}
-               
-               ,"lv10": {"Oz": "160%"
-                       ,"Summoning Damage": "208%"
-                       ,"Oz Duration": "10s"
-                       ,"CD": "25s"}
-               
-               ,"lv13": {"Oz": "189%"
-                       ,"Summoning Damage": "245%"
-                       ,"Oz Duration": "10s"
-                       ,"CD": "25s"}}
-
-fischlBurst = {'name': 'Midnight Phantasmagoria'
-               
-               ,'talent info': """Summons Oz to spread his twin wings of twilight and defend Fischl.
-Has the following properties during the ability's duration:
-·Fischl takes on Oz's form, greatly increasing her Movement Speed.
-·Strikes nearby opponents with lightning, dealing Electro DMG to opponents she comes into contact with. Each opponent can only be struck once.
-·Once this ability's effects end, Oz will remain on the battlefield and attack his Prinzessin's foes. If Oz is already on the field, then this will reset the duration of his presence.
-
-"...In the hordes of beasts that follow the cursed blood, only Prince Nachtraben, who bore witness to the extinction of a thousand worlds, knows her true greatness. Thus the night wings he spreads are his eternal promise to protect Her Royal Highness."
-—Flowers for Princess Fischl (I): End Time Zersetzung"""
-               
-               ,"lv1": {"Falling Thunder": "208%"
-                       ,"CD": "15"
-                       ,"Energy Cost": "60"}
-               
-               ,"lv10": {"Falling Thunder": "374%"
-                       ,"CD": "15"
-                       ,"Energy Cost": "60"}
-               
-               ,"lv13": {"Falling Thunder": "442%"
-                       ,"CD": "15"
-                       ,"Energy Cost": "60"}}
-
-fischlBaseStats = {"hp": {"lv80/90": "8553"
-                          ,"lv90/90": "9189"
-                          ,"lv100/100": "9825" }
-                   ,"atk": {"lv80/90": "227"
-                           ,"lv90/90": "244"
-                           ,"lv100/100": "307"}
-                   ,"def": {"lv80/90": "553"
-                            ,"lv90/90": "594"
-                            ,"lv100/100": "635"}
-                   ,"cr": "5%"
-                   ,"cd": "50%"
-                   ,"em": 0 }
-
-fischlConstellations = {"Gaze of the Deep" : """Even when Oz is not present in combat, he can still watch over Fischl through his raven eyes. When Fischl performs a Normal Attack against an opponent, Oz fires a coordinated attack, dealing DMG equal to 22% of Fischl's ATK."""
-                        , "Devourer of All Sins": '''When Nightrider is used, it deals an additional 200% ATK as DMG, and its AoE is increased by 50%.'''
-                        , 'Wings of Nightmare': '''Increases the Level of Nightrider by 3.
-Maximum upgrade level is 15.'''
-                        , 'Her Pilgramage of Bleak': '''When Midnight Phantasmagoria is used, it deals 222% of ATK as Electro DMG to surrounding opponents.
-When the skill duration ends, Fischl regenerates 20% of her HP.'''
-                        ,'Against the Fleeting Light': '''Increases the Level of Midnight Phantasmagoria by 3.
-Maximum upgrade level is 15.'''
-                        ,'Evernight Raven': '''Extends the duration of Oz's presence on the field by 2s. Additionally, Oz performs coordinated attacks with your active character when present, dealing 30% of Fischl's ATK as Electro DMG.'''}
-
-fischlPassives = {'Stellar Predator': '''When Fischl hits Oz with a fully-charged Aimed Shot, Oz brings down Thundering Retribution, dealing AoE Electro DMG equal to 152.7% of the arrow's DMG.'''
-                  , 'Undone By Thy Sinful Hex': '''If your current active character triggers an Electro-related Elemental Reaction when Oz is on the field, the opponent shall be stricken with Thundering Retribution that deals Electro DMG equal to 80% of Fischl's ATK.'''
-                  , 'Mein Hausgarten': '''When dispatched on an expedition in Mondstadt, time consumed is reduced by 25%.'''
-                  , "Witch's Eve Right: Phantasmal Nocturne" : """After completing Witch's Homework: Of the Unexpected, Fischl will become a Hexerei character. When the party includes at least 2 Hexerei characters, you will gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.
-
-Hexerei: Secret Rite
-Hark, Prince Nachtraben, Ozvaldo Hrafnavins, he who has witnessed the fall of countless worlds. Sing now the starry septet for your sovereign, for this is the moment of deepest sin, when the gathered souls at the end of causality shatter the darkness of fate.
-Additionally, when Oz is on the field, party members will gain additional buff effects:
-· After a nearby party member triggers an Overloaded reaction, Fischl and other nearby active party members have their ATK increased by 22.5% for 10s.
-· After a nearby party member triggers an Electro-Charged or Lunar-Charged reaction, Fischl and other nearby active party members have their Elemental Mastery increased by 90 for 10s."""  }
-
-#Fischl File End
-
-#Sangonomiya Kokomi file
-
-kokomiBaseStats = {"hp": {'80/90': '12524'
-                              ,'90/90': '13471'
-                              ,'100/100': '14428'}
-                       
-                       ,"atk": {'80/90': '218'
-                              ,'90/90': '234'
-                              ,'100/100': '287'}
-                       
-                       ,"def": {'80/90': '611'
-                              ,'90/90': '657'
-                              ,'100/100': '704'}}
-
-kokomiNormals = {'name': "The Shape of Water"
-                     
-                     ,'talent info': """Normal Attack
-Performs up to 3 consecutive attacks that take the form of swimming fish, dealing Hydro DMG.
-
-Charged Attack
-Consumes a certain amount of Stamina to deal AoE Hydro DMG after a short casting time.
-
-Plunging Attack
-Gathering the might of Hydro, Kokomi plunges towards the ground from mid-air, damaging all opponents in her path. Deals AoE Hydro DMG upon impact with the ground."""
-                     
-                     ,"lv1": {"1 hit": "68.4%"
-                              ,'2 hit': "61.5%"
-                              , '3 hit': "94.3%"
-                              , "charged attack": "148%"
-                              ,"charged attack stamina cost": "50"
-                              ,"plunge damage": "56.8%"
-                              , "low plunge": "114%" 
-                              , "high plunge" : "142%" }
-                     
-                     ,"lv10": {"1 hit": "123.1%"
-                              ,'2 hit': "110.8%"
-                              , '3 hit': "169.8%"
-                              , "charged attack": "267%"
-                              ,"charged attack stamina cost": "50"
-                              ,"plunge damage": "112.3%"
-                              , "low plunge": "225%" 
-                              , "high plunge" : "281%" }}
-
-kokomiSkill = {'name': "Kurage's Oath"
-                   
-                   ,'talent info': """Summons a "Bake-Kurage" created from water that can heal her allies.
-Using this skill will apply the Wet status to Sangonomiya Kokomi.
-
-Bake-Kurage
-Deals Hydro DMG to surrounding opponents and heals nearby active characters at fixed intervals. This healing is based on Kokomi's Max HP.
-
-Kokomi needs timely "refreshment" in order to maintain optimal work efficiency."""
-                   
-                   ,"lv1": {"healing": "4.4% Max HP + 423"
-                            , "damage": "109.2%"
-                            , "duration": "12s"
-                            , "CD": "20s"}
-                   
-                   ,"lv10": {"healing": "7.9% Max HP + 932"
-                            , "damage": "196.5%"
-                            , "duration": "12s"
-                            , "CD": "20s"}
-               
-                   ,"lv13": {"healing": "9.4% Max HP + 1165"
-                            , "damage": "232%"
-                            , "duration": "12s"
-                            , "CD": "20s"}}
-
-kokomiBurst = {'name': "Nereid's Ascension"
-                   
-                   ,'talent info': """Summons the might of Watatsumi, dealing Hydro DMG to surrounding opponents, before robing Kokomi in a Ceremonial Garment made from the flowing waters of Sangonomiya.
-
-Ceremonial Garment
-·Sangonomiya Kokomi's Normal Attack, Charged Attack and Bake-Kurage DMG are increased based on her Max HP.
-·When her Normal and Charged Attacks hit opponents, Kokomi will restore HP for all nearby party members, and the amount restored is based on her Max HP.
-·Increases Sangonomiya Kokomi's resistance to interruption and allows her to walk on the water's surface.
-
-These effects will be cleared once Sangonomiya Kokomi leaves the field.
-
-Clear light coalesces into robes around Her Excellency, Sangonomiya Kokomi, reflecting her magnificent form."""
-                   
-                   ,"lv1": {"skill damage": "10.4% Max HP"
-                            ,"normal attack bonus": "4.8% Max HP"
-                            , "charged attack bonus": "6.8% Max HP"
-                            , "bake-kurage bonus": "7.1% Max HP"
-                            , "healing per hit": "0.81% Max HP + 77"
-                            , "duration": "10s"
-                            , "CD": "18s"
-                            , "energy cost": "70"}
-                   
-                   ,"lv10": {"skill damage": "18.7% Max HP"
-                            ,"normal attack bonus": "8.7% Max HP"
-                            , "charged attack bonus": "12.2% Max HP"
-                            , "bake-kurage bonus": "12.8% Max HP"
-                            , "healing per hit": "1.45% Max HP + 169"
-                            , "duration": "10s"
-                            , "CD": "18s"
-                            , "energy cost": "70"}
-                   
-                   ,"lv13": {"skill damage": "22.1% Max HP"
-                            ,"normal attack bonus": "10.3% Max HP"
-                            , "charged attack bonus": "14.4% Max HP"
-                            , "bake-kurage bonus": "15.1% Max HP"
-                            , "healing per hit": "1.72% Max HP + 211"
-                            , "duration": "10s"
-                            , "CD": "18s"
-                            , "energy cost": "70"}}
-
-kokomiPassives = {"Princess of Watatsumi" : """Decreases swimming Stamina consumption for your own party members by 20%.
-Not stackable with Passive Talents that provide the exact same effects."""
-                      
-                      ,"Flawless Strategy"  : """Sangonomiya Kokomi has a 25% Healing Bonus, but a 100% decrease in CRIT Rate."""
-                      
-                      ,"Tamakushi Casket" : """If Sangonomiya Kokomi's own Bake-Kurage is on the field when she uses Nereid's Ascension, the Bake-Kurage's duration will be refreshed."""
-                      
-                      ,"Song of Pearls" : """While donning the Ceremonial Garment created by Nereid's Ascension, the Normal and Charged Attack DMG Bonus Sangonomiya Kokomi gains based on her Max HP will receive a further increase based on 15% of her Healing Bonus."""}
-
-kokomiConstellations = {"At Water's Edge" : """While donning the Ceremonial Garment created by Nereid's Ascension, the final Normal Attack in Sangonomiya Kokomi's combo will unleash a swimming fish to deal 30% of her Max HP as Hydro DMG.
-This DMG is not considered Normal Attack DMG."""
-                      
-                      ,"The Clouds Like Waves Rippling"  : """Sangonomiya Kokomi gains the following Healing Bonuses with regard to characters with 50% or less HP via the following methods:
-·Kurage's Oath Bake-Kurage: 4.5% of Kokomi's Max HP.
-·Nereid's Ascension Normal and Charged Attacks: 0.6% of Kokomi's Max HP."""
-                      
-                      ,"The Moon, A Ship O'er the Seas" : """Increases the Level of Nereid's Ascension by 3.
-Maximum upgrade level is 15."""
-                      
-                      ,"The Moon Overlooks the Waters " : """While donning the Ceremonial Garment created by Nereid's Ascension, Sangonomiya Kokomi's Normal Attack SPD is increased by 10%, and Normal Attacks that hit opponents will restore 0.8 Energy for her.
-This effect can occur once every 0.2s."""
-                            
-                            ,"All Streams Flow to the Sea" : """Increases the Level of Kurage's Oath by 3.
-Maximum upgrade level is 15."""
-                            
-                            , "Sango Isshin" : """While donning the Ceremonial Garment created by Nereid's Ascension, Sangonomiya Kokomi gains a 40% Hydro DMG Bonus for 4s when her Normal and Charged Attacks heal, or would heal, any party member with 80% or more HP."""}
-#kokomi file ended
-
+In addition, while Night Vigil is active, the DMG Clorinde receives is decreased by 80% and her interruption resistance is increased. This effect will disappear after the Night Vigil state ends or 1s after she summons 6 Glimbright Shades."""
+]
 #Arlecchino
 
-arlecchinoBaseStats = {"hp": {'80/90': '12182'
-                              ,'90/90': '13013'
-                              ,'100/100': '14034'}
+arlecchinoBaseStats = {"hp": {'lv80/90': '12182'
+                              ,'lv90/90': '13013'
+                              ,'lv100/100': '14034'}
                        
-                       ,"atk": {'80/90': '318'
-                              ,'90/90': '342'
-                              ,'100/100': '419'}
+                       ,"atk": {'lv80/90': '318'
+                              ,'lv90/90': '342'
+                              ,'lv100/100': '419'}
                        
-                       ,"def": {'80/90': '711'
-                              ,'90/90': '765'
-                              ,'100/100': '819'}}
+                       ,"def": {'lv80/90': '711'
+                              ,'lv90/90': '765'
+                              ,'lv100/100': '819'}}
 
 arlecchinoNormals = {'name': "Invitation to a Beheading"
                      
@@ -566,35 +312,287 @@ She saw this crimson moon in her dreams many times. Were those portents of disas
                             , "CD": "15s"
                             , "energy cost": "60"}}
 
-arlecchinoPassives = {"Agony Alone May Be Repaid" : """Blood-Debt Directives have the following characteristics:
+arlecchinoPassives = ["""Blood-Debt Directives have the following characteristics:
 ·Arlecchino will be granted a Bond of Life worth 130% of her Max HP when an opponent to which she herself applied a Directive is defeated.
 ·5s after a Directive is applied, it will be upgraded to a Blood-Debt Due. When absorbed, it will instead grant Arlecchino a Bond of Life worth 130%.
 A Bond of Life created in the aforementioned ways cannot exceed the original limit on the value of Bonds of Life obtained through All Is Ash."""
                       
-                      ,"Strength Alone Can Defend"  : """Arlecchino gains 1% All Elemental and Physical RES for every 100 ATK she has in excess of 1,000. The maximum RES increase she can gain this way for each is 20%."""
+                      , """Arlecchino gains 1% All Elemental and Physical RES for every 100 ATK she has in excess of 1,000. The maximum RES increase she can gain this way for each is 20%."""
                       
-                      ,"The Balemoon Alone May Know" : """While in combat, Arlecchino gains a 40% Pyro DMG Bonus and can only be healed through Balemoon Rising."""}
+                      , """While in combat, Arlecchino gains a 40% Pyro DMG Bonus and can only be healed through Balemoon Rising."""]
 
-arlecchinoConstellations = {'"All Reprisals and Arrears, Mine to Bear..."' : """Masque of the Red Death is further enhanced, the value of the increase is 100%. Additionally, Arlecchino's interruption resistance is increased when she performs Normal or Charged Attacks while affected by the Masque of the Red Death."""
+arlecchinoConstellations = ["""Masque of the Red Death is further enhanced, the value of the increase is 100%. Additionally, Arlecchino's interruption resistance is increased when she performs Normal or Charged Attacks while affected by the Masque of the Red Death."""
                       
-                      ,'"All Rewards and Retribution, Mine to Bestow..."'  : """Blood-Debt Directives are now already Blood-Debt Due when first applied.
+                      , """Blood-Debt Directives are now already Blood-Debt Due when first applied.
 When Arlecchino absorbs such a Due, she unleashes Balemoon Bloodfire in front of her, dealing 900% of her ATK as AoE Pyro DMG and increasing her All Elemental RES and Physical RES by 20% for 15s. This effect can trigger once every 10s.
 You must first unlock the Ascension Talent"""+  '"Agony Alone May Be Repaid."'
                       
-                      ,'"You Shall Become a New Member of Our Family..."'  : """Increases the Level of Normal Attack: Invitation to a Beheading by 3.
+                      , """Increases the Level of Normal Attack: Invitation to a Beheading by 3.
 Maximum upgrade level is 15."""
                       
-                      ,'"You Shall Love and Protect Each Other Henceforth..."'  : """When Arlecchino successfully absorbs a Blood-Debt Directive, Balemoon Rising's CD will decrease by 2s and 15 Elemental Energy will be restored to her. This effect can occur once every 10s."""
+                      , """When Arlecchino successfully absorbs a Blood-Debt Directive, Balemoon Rising's CD will decrease by 2s and 15 Elemental Energy will be restored to her. This effect can occur once every 10s."""
                             
-                            ,'"For Alone, We Are as Good as Dead..."'  : """Increases the Level of Balemoon Rising by 3.
+                            , """Increases the Level of Balemoon Rising by 3.
 Maximum upgrade level is 15."""
                             
-                            , '"From This Day On, We Shall Delight in New Life Together."' : """The DMG of Balemoon Rising is increased by Arlecchino's ATK multiplied by 700% of Arlecchino's current Bond of Life percentage.
-For 20s after Arlecchino uses All Is Ash, both her Normal Attacks and Elemental Burst gain 10% increased CRIT Rate and 70% increased CRIT DMG. This effect can be triggered up to once every 15s."""}
+                            , """The DMG of Balemoon Rising is increased by Arlecchino's ATK multiplied by 700% of Arlecchino's current Bond of Life percentage.
+For 20s after Arlecchino uses All Is Ash, both her Normal Attacks and Elemental Burst gain 10% increased CRIT Rate and 70% increased CRIT DMG. This effect can be triggered up to once every 15s."""
+]
 
-#arlecchino file ended
 
+#fischlFile
 
+fischlNormals = {"name": """Bolts of Downfall"""
+    
+                ,"talent info": '''Normal Attack Performs up to 5 consecutive shots with a bow.
+Charged Attack
+Performs a more precise Aimed Shot with increased DMG.
+While aiming, the dark lightning spirits of Immernachtreich shall heed the call of their Prinzessin and indwell the enchanted arrowhead. When fully indwelt, the Rachsüchtig Blitz shall deal immense Electro DMG.
+
+Plunging Attack
+Fires off a shower of arrows in mid-air before falling and striking the ground, dealing AoE DMG upon impact.'''
+    
+                ,"lv1": {"1 hit": "44.1%"
+                         ,"2 hit": "46.8%"
+                         ,"3 hit": "58.1%"
+                         ,"4 hit": "57.7%"
+                         ,"5 hit": "72.1%"
+                         ,"aimed shot": "43.9%"
+                         ,"fully charged": "124%"
+                         ,"plunge": "56.8%"
+                         ,"low plunge": "114%"
+                         ,"high plunge": "142%" }
+                 
+                 , "lv10": {"1 hit": "87.2%"
+                         ,"2 hit": "92.5%"
+                         ,"3 hit": "115%"
+                         ,"4 hit": "114%"
+                         ,"5 hit": "142%"
+                         ,"aimed shot": "86.7%"
+                         ,"fully charged": "223%"
+                         ,"plunge": "112.3%"
+                         ,"low plunge": "225%"
+                         ,"high plunge": "281%" }}
+
+fischlSkill = {"name": "Nightrider"
+               
+               ,"talent info": """Summons Oz. The night raven forged of darkness and lightning descends upon the land, dealing Electro DMG in a small AoE.
+For the ability's duration, Oz will continuously attack nearby opponents with Freikugel.
+
+Hold to adjust the location Oz will be summoned to.
+Press again any time during the ability's duration to once again summon him to Fischl's side.
+
+"My time is most precious, and I shall not waste it on the likes of you... Go, Oz, fall upon them, and bring down upon them your Rachsüchtig Blitz, that which tears open the long night."
+—Flowers for Princess Fischl (IV): Farewell Frau Welt"""
+               
+               ,"lv1": {"Oz": "88.8%"
+                       ,"Summoning Damage": "115%"
+                       ,"Oz Duration": "10s"
+                       ,"CD": "25s"}
+               
+               ,"lv10": {"Oz": "160%"
+                       ,"Summoning Damage": "208%"
+                       ,"Oz Duration": "10s"
+                       ,"CD": "25s"}
+               
+               ,"lv13": {"Oz": "189%"
+                       ,"Summoning Damage": "245%"
+                       ,"Oz Duration": "10s"
+                       ,"CD": "25s"}}
+
+fischlBurst = {'name': 'Midnight Phantasmagoria'
+               
+               ,'talent info': """Summons Oz to spread his twin wings of twilight and defend Fischl.
+Has the following properties during the ability's duration:
+·Fischl takes on Oz's form, greatly increasing her Movement Speed.
+·Strikes nearby opponents with lightning, dealing Electro DMG to opponents she comes into contact with. Each opponent can only be struck once.
+·Once this ability's effects end, Oz will remain on the battlefield and attack his Prinzessin's foes. If Oz is already on the field, then this will reset the duration of his presence.
+
+"...In the hordes of beasts that follow the cursed blood, only Prince Nachtraben, who bore witness to the extinction of a thousand worlds, knows her true greatness. Thus the night wings he spreads are his eternal promise to protect Her Royal Highness."
+—Flowers for Princess Fischl (I): End Time Zersetzung"""
+               
+               ,"lv1": {"Falling Thunder": "208%"
+                       ,"CD": "15"
+                       ,"Energy Cost": "60"}
+               
+               ,"lv10": {"Falling Thunder": "374%"
+                       ,"CD": "15"
+                       ,"Energy Cost": "60"}
+               
+               ,"lv13": {"Falling Thunder": "442%"
+                       ,"CD": "15"
+                       ,"Energy Cost": "60"}}
+
+fischlBaseStats = {"hp": {"lv80/90": "8553"
+                          ,"lv90/90": "9189"
+                          ,"lv100/100": "9825" }
+                   ,"atk": {"lv80/90": "227"
+                           ,"lv90/90": "244"
+                           ,"lv100/100": "307"}
+                   ,"def": {"lv80/90": "553"
+                            ,"lv90/90": "594"
+                            ,"lv100/100": "635"}
+                   ,"cr": "5%"
+                   ,"cd": "50%"
+                   ,"em": 0 }
+
+fischlConstellations = ["""Even when Oz is not present in combat, he can still watch over Fischl through his raven eyes. When Fischl performs a Normal Attack against an opponent, Oz fires a coordinated attack, dealing DMG equal to 22% of Fischl's ATK."""
+                        , '''When Nightrider is used, it deals an additional 200% ATK as DMG, and its AoE is increased by 50%.'''
+                        , '''Increases the Level of Nightrider by 3.
+Maximum upgrade level is 15.'''
+                        , '''When Midnight Phantasmagoria is used, it deals 222% of ATK as Electro DMG to surrounding opponents.
+When the skill duration ends, Fischl regenerates 20% of her HP.'''
+                        , '''Increases the Level of Midnight Phantasmagoria by 3.
+Maximum upgrade level is 15.'''
+                        , '''Extends the duration of Oz's presence on the field by 2s. Additionally, Oz performs coordinated attacks with your active character when present, dealing 30% of Fischl's ATK as Electro DMG.'''
+]
+
+fischlPassives = ['''When Fischl hits Oz with a fully-charged Aimed Shot, Oz brings down Thundering Retribution, dealing AoE Electro DMG equal to 152.7% of the arrow's DMG.'''
+                  , '''If your current active character triggers an Electro-related Elemental Reaction when Oz is on the field, the opponent shall be stricken with Thundering Retribution that deals Electro DMG equal to 80% of Fischl's ATK.'''
+                  , '''When dispatched on an expedition in Mondstadt, time consumed is reduced by 25%.'''
+                  , """After completing Witch's Homework: Of the Unexpected, Fischl will become a Hexerei character. When the party includes at least 2 Hexerei characters, you will gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.
+
+Hexerei: Secret Rite
+Hark, Prince Nachtraben, Ozvaldo Hrafnavins, he who has witnessed the fall of countless worlds. Sing now the starry septet for your sovereign, for this is the moment of deepest sin, when the gathered souls at the end of causality shatter the darkness of fate.
+Additionally, when Oz is on the field, party members will gain additional buff effects:
+· After a nearby party member triggers an Overloaded reaction, Fischl and other nearby active party members have their ATK increased by 22.5% for 10s.
+· After a nearby party member triggers an Electro-Charged or Lunar-Charged reaction, Fischl and other nearby"""]
+
+#Sangonomiya Kokomi file
+
+kokomiBaseStats = {"hp": {'lv80/90': '12524'
+                              ,'lv90/90': '13471'
+                              ,'lv100/100': '14428'}
+                       
+                       ,"atk": {'lv80/90': '218'
+                              ,'lv90/90': '234'
+                              ,'lv100/100': '287'}
+                       
+                       ,"def": {'lv80/90': '611'
+                              ,'lv90/90': '657'
+                              ,'lv100/100': '704'}}
+
+kokomiNormals = {'name': "The Shape of Water"
+                     
+                     ,'talent info': """Normal Attack
+Performs up to 3 consecutive attacks that take the form of swimming fish, dealing Hydro DMG.
+
+Charged Attack
+Consumes a certain amount of Stamina to deal AoE Hydro DMG after a short casting time.
+
+Plunging Attack
+Gathering the might of Hydro, Kokomi plunges towards the ground from mid-air, damaging all opponents in her path. Deals AoE Hydro DMG upon impact with the ground."""
+                     
+                     ,"lv1": {"1 hit": "68.4%"
+                              ,'2 hit': "61.5%"
+                              , '3 hit': "94.3%"
+                              , "charged attack": "148%"
+                              ,"charged attack stamina cost": "50"
+                              ,"plunge damage": "56.8%"
+                              , "low plunge": "114%" 
+                              , "high plunge" : "142%" }
+                     
+                     ,"lv10": {"1 hit": "123.1%"
+                              ,'2 hit': "110.8%"
+                              , '3 hit': "169.8%"
+                              , "charged attack": "267%"
+                              ,"charged attack stamina cost": "50"
+                              ,"plunge damage": "112.3%"
+                              , "low plunge": "225%" 
+                              , "high plunge" : "281%" }}
+
+kokomiSkill = {'name': "Kurage's Oath"
+                   
+                   ,'talent info': """Summons a "Bake-Kurage" created from water that can heal her allies.
+Using this skill will apply the Wet status to Sangonomiya Kokomi.
+
+Bake-Kurage
+Deals Hydro DMG to surrounding opponents and heals nearby active characters at fixed intervals. This healing is based on Kokomi's Max HP.
+
+Kokomi needs timely "refreshment" in order to maintain optimal work efficiency."""
+                   
+                   ,"lv1": {"healing": "4.4% Max HP + 423"
+                            , "damage": "109.2%"
+                            , "duration": "12s"
+                            , "CD": "20s"}
+                   
+                   ,"lv10": {"healing": "7.9% Max HP + 932"
+                            , "damage": "196.5%"
+                            , "duration": "12s"
+                            , "CD": "20s"}
+               
+                   ,"lv13": {"healing": "9.4% Max HP + 1165"
+                            , "damage": "232%"
+                            , "duration": "12s"
+                            , "CD": "20s"}}
+
+kokomiBurst = {'name': "Nereid's Ascension"
+                   
+                   ,'talent info': """Summons the might of Watatsumi, dealing Hydro DMG to surrounding opponents, before robing Kokomi in a Ceremonial Garment made from the flowing waters of Sangonomiya.
+
+Ceremonial Garment
+·Sangonomiya Kokomi's Normal Attack, Charged Attack and Bake-Kurage DMG are increased based on her Max HP.
+·When her Normal and Charged Attacks hit opponents, Kokomi will restore HP for all nearby party members, and the amount restored is based on her Max HP.
+·Increases Sangonomiya Kokomi's resistance to interruption and allows her to walk on the water's surface.
+
+These effects will be cleared once Sangonomiya Kokomi leaves the field.
+
+Clear light coalesces into robes around Her Excellency, Sangonomiya Kokomi, reflecting her magnificent form."""
+                   
+                   ,"lv1": {"skill damage": "10.4% Max HP"
+                            ,"normal attack bonus": "4.8% Max HP"
+                            , "charged attack bonus": "6.8% Max HP"
+                            , "bake-kurage bonus": "7.1% Max HP"
+                            , "healing per hit": "0.81% Max HP + 77"
+                            , "duration": "10s"
+                            , "CD": "18s"
+                            , "energy cost": "70"}
+                   
+                   ,"lv10": {"skill damage": "18.7% Max HP"
+                            ,"normal attack bonus": "8.7% Max HP"
+                            , "charged attack bonus": "12.2% Max HP"
+                            , "bake-kurage bonus": "12.8% Max HP"
+                            , "healing per hit": "1.45% Max HP + 169"
+                            , "duration": "10s"
+                            , "CD": "18s"
+                            , "energy cost": "70"}
+                   
+                   ,"lv13": {"skill damage": "22.1% Max HP"
+                            ,"normal attack bonus": "10.3% Max HP"
+                            , "charged attack bonus": "14.4% Max HP"
+                            , "bake-kurage bonus": "15.1% Max HP"
+                            , "healing per hit": "1.72% Max HP + 211"
+                            , "duration": "10s"
+                            , "CD": "18s"
+                            , "energy cost": "70"}}
+
+kokomiPassives = ["""Decreases swimming Stamina consumption for your own party members by 20%.
+Not stackable with Passive Talents that provide the exact same effects."""
+                      
+                      , """Sangonomiya Kokomi has a 25% Healing Bonus, but a 100% decrease in CRIT Rate."""
+                      
+                      , """If Sangonomiya Kokomi's own Bake-Kurage is on the field when she uses Nereid's Ascension, the Bake-Kurage's duration will be refreshed."""
+                      
+                      , """While donning the Ceremonial Garment created by Nereid's Ascension, the Normal and Charged Attack DMG Bonus Sangonomiya Kokomi gains based on her Max HP will receive a further increase based on 15% of her Healing Bonus."""]
+
+kokomiConstellations = ["""While donning the Ceremonial Garment created by Nereid's Ascension, the final Normal Attack in Sangonomiya Kokomi's combo will unleash a swimming fish to deal 30% of her Max HP as Hydro DMG.
+This DMG is not considered Normal Attack DMG."""
+                      
+                      , """Sangonomiya Kokomi gains the following Healing Bonuses with regard to characters with 50% or less HP via the following methods:
+·Kurage's Oath Bake-Kurage: 4.5% of Kokomi's Max HP.
+·Nereid's Ascension Normal and Charged Attacks: 0.6% of Kokomi's Max HP."""
+                      
+                      , """Increases the Level of Nereid's Ascension by 3.
+Maximum upgrade level is 15."""
+                      
+                      , """While donning the Ceremonial Garment created by Nereid's Ascension, Sangonomiya Kokomi's Normal Attack SPD is increased by 10%, and Normal Attacks that hit opponents will restore 0.8 Energy for her.
+This effect can occur once every 0.2s."""
+                            
+                            , """Increases the Level of Kurage's Oath by 3.
+Maximum upgrade level is 15."""
+                            
+                            , """While donning the Ceremonial Garment created by Nereid's Ascension, Sangonomiya Kokomi gains a 40% Hydro DMG Bonus for 4s when her Normal and Charged Attacks heal, or would heal, any party member with 80% or more HP."""
+]
 
 '''ENDGOAL: I need to have a general dataclass that I could use for ANY genshin character
 BASEGOAL: Fischl, Clorinde, Arlecchino, Kokomi represented with a singular dataclass'''
@@ -616,8 +614,8 @@ class Character:
     level : int #int that helps map which dictionary is used for base stats
     levelCap : int #int that helps map which dictionary is used for base stats
     constellation : int #int that indexes which constellation the character's at
-    consetllationEffect : dict #dictionary of what each constellation does
-    passives: dict #dictionary of each character's passives
+    consetllationEffect : list[str] #dictionary of what each constellation does
+    passives: list[str] #dictionary of each character's passives
     weapon: str #string that represents the weapon of the character
     element: str #string that represents the element of the character
 
@@ -739,6 +737,38 @@ Kokomi = Character("Sangonomiya Kokomi"
 characters = [Arlecchino, Clorinde, Fischl, Kokomi]
 elements = ["pyro", "hydro", 'electro', 'cryo', 'geo', 'dendro', 'anemo']
 weapons = ['sword', 'polearm', 'claymore', 'bow', 'catalyst']
+passiveNames = {
+    "Clorinde": ["Dark-Shattering Flame", "Lawful Remuneration", "Night Vigil's Harvest"],
+    "Arlecchino": ["Agony Alone May Be Repaid", "Strength Alone Can Defend", "The Balemoon Alone May Know"],
+    "Fischl": ["Stellar Predator", "Undone By Thy Sinful Hex", "Mein Hausgarten", "Witch's Eve Right: Phantasmal Nocturne"],
+    "Sangonomiya Kokomi": ["Princess of Watatsumi", "Flawless Strategy", "Tamakushi Casket", "Song of Pearls"]
+}
+constellationNames = {
+    "Clorinde": ["From This Day, I Pass the Candle's Shadow-Veil",
+                 "Now, As We Face the Perils of the Long Night",
+                 "I Pledge to Remember the Oath of Daylight",
+                 "To Enshrine Tears, Life, and Love",
+                 "Holding Dawn's Coming as My Votive",
+                 "And So Shall I Never Despair"],
+    "Arlecchino": ["All Reprisals and Arrears, Mine to Bear...",
+                   "All Rewards and Retribution, Mine to Bestow...",
+                   "You Shall Become a New Member of Our Family...",
+                   "You Shall Love and Protect Each Other Henceforth...",
+                   "For Alone, We Are as Good as Dead...",
+                   "From This Day On, We Shall Delight in New Life Together."],
+    "Fischl": ["Gaze of the Deep",
+               "Devourer of All Sins",
+               "Wings of Nightmare",
+               "Her Pilgrimage of Bleak",
+               "Against the Fleeting Light",
+               "Evernight Raven"],
+    "Sangonomiya Kokomi": ["At Water's Edge",
+                           "The Clouds Like Waves Rippling",
+                           "The Moon, A Ship O'er the Seas",
+                           "The Moon Overlooks the Waters",
+                           "All Streams Flow to the Sea",
+                           "Sango Isshin"]
+}
 
 def characterOverview(character: Character) -> str:
     '''will get given a character, in drafter this is from an input button, here this is a
@@ -766,8 +796,9 @@ def mainPage(chars: list[Character]) -> str:
     print('---'*7)
     
     if not chars:
-        input("No characters are available with current filters")
+        input("No characters are available with current filters \n press enter to continue")
         chars = characters
+        
     
     for character in chars: #change characters to a return of filterCharacters()
         print(character.name)
@@ -775,6 +806,7 @@ def mainPage(chars: list[Character]) -> str:
     print("---"*3)
     print("Filter by searching up 'element:...' or 'weapon:...'")
     print("Have multiple filters by seperating your filters with spaces")
+    print("(enter 'tutorial' for a tutorial")
     print("---"*3)
     return input("Search: ")
 
@@ -798,7 +830,10 @@ searchExample2 = searchExample.replace(": ", ":")
 
 searchExample3 = "weapons:  bow    ,    element:    electro  sangonomiya"
 
-def cleanUpSearch (userInput: str):
+def cleanUpSearch (userInput: str) -> list[str]:
+    if userInput.lower().strip() == 'tutorial':
+        return ['tutorial']
+    
     searchTermList = []
     
     if not userInput:
@@ -992,7 +1027,7 @@ def filterCharacters(cleanInputs: list[str]) -> list[Character]:
         print(filteredCharacter.name)
     return returnFilteredCharacters
     
-#chars =filterCharacters(cleanUpSearch("weapon: bow, weapon: catalyst"))
+#chars =filterCharacters2(cleanUpSearch("weapon: bow, weapon: catalyst"))
 
 #f#or char in chars:
    # print(char.name)
@@ -1007,19 +1042,8 @@ def filterCharacters(cleanInputs: list[str]) -> list[Character]:
 #print(searchExample4)
 #print(searchExample5)
 
-
-
-
-set_website_title("Genshin Database Prototype")
-set_site_information(
-    author="Rithwik Medisetti",
-    description="Filter through a small (very small) selection of genshin characters!",
-    sources="Thanks to the Drafter docs and my study group.",
-    planning=["plan.pdf", "design.pdf"],
-    links=["https://github.com/your-username/your-repository"]
-)
-hide_debug_information()
-set_website_framed(False)
+#I also have to check if it's a valid search I APPARENTLY ALREADY DID THAT
+#tutorial print
 
 @dataclass
 class State:
@@ -1032,29 +1056,101 @@ def getCharacterByName(fullName: str) -> Character:
         if character.name == fullName:
             return character
 
+def navigation(*buttons) -> list:
+    content = [LineBreak()]            # new line after the page text
+    content += list(buttons)           # all navigation buttons side by side
+    content.append(LineBreak())        # new line
+    content.append(Button("Back to Search", "index"))   # on its own line at the end
+    return content
+
 @route
 def index(state: State) -> Page:
-    return Page(state, [
+    content = [
         Header("Genshin Character Search"),
 
         Header("Available Characters"),
-        BulletedList(state.results),
+    ]
 
+    if state.results:
+        content.append(BulletedList(state.results))
+    else:
+        content.append("No characters are available with the current filters/input. Press the 'Reset Filters' button to see all characters again.")
+
+    content += [
         "---",
 
         "Filter by searching up 'element:...' or 'weapon:...'",
         "Have multiple filters by separating your filters with spaces",
-
         "---",
 
         "Search:",
         TextBox("query", state.query),
+        LineBreak(),
         Button("Search", "search"),
+        LineBreak(),
+        Button("Reset Filters", "resetFilters"),
+        LineBreak(),
+        Button("Tutorial", "tutorial"),
+        ""
+    ]
 
-        Header("Results"),
-        state.message
+    return Page(state, content)
+
+@route
+def constellationsPage(state: State) -> Page:
+    character = getCharacterByName(state.currentCharacter)
+    names = constellationNames[character.name]
+
+    content = [Header(character.name + " - Constellations")]
+
+    for i in range(len(character.consetllationEffect)):
+        content.append(Header("C" + str(i + 1) + ": " + names[i], 2))
+        content.append(character.consetllationEffect[i])
+
+    content += navigation(
+        Button("Back to Overview", "characterOverviewPage"),
+        Button("View Base Stats", "baseStatsPage"),
+        Button("View Talents", "talentsPage"),
+        Button("View Passives", "passivesPage")
+    )
+    return Page(state, content)
+
+@route
+def tutorial(state: State) -> Page:
+    return Page(state, [
+        Header("How to Use This Website"),
+
+        "The main page lists every available character. You can search by character name or filter the list.",
+
+        Header("Searching by Name"),
+        "Type a character's name and press Search to open their overview page.",
+        "Name searches take priority over filters.",
+
+        Header("Filtering"),
+        "Type 'element:...' or 'weapon:...' into the search box, for example: element:electro",
+        "You can combine filters by separating them with spaces, for example: element:electro weapon:bow",
+        "Filters of the same type show characters matching ANY of them (weapon:bow weapon:catalyst).",
+        "Filters of different types show characters matching BOTH (element:electro weapon:bow).",
+        "Press Reset Filters to go back to the full character list.",
+
+        Header("Character Pages"),
+        "Each character has an overview, a base stats page, and a talents page. Use the buttons at the bottom of each page to move between them.",
+
+        Header("Elements"),
+        BulletedList([element.capitalize() for element in elements]),
+
+        Header("Weapons"),
+        BulletedList([weapon.capitalize() for weapon in weapons]),
+
+        Button("Back to Search", "index")
     ])
 
+@route
+def resetFilters(state: State) -> Page:
+    state.query = ""
+    state.results = [character.name for character in characters]
+    state.message = "Enter a search!"
+    return index(state)
 
 @route
 def search(state: State, query: str) -> Page:
@@ -1087,13 +1183,16 @@ def characterOverviewPage(state: State) -> Page:
     return Page(state, [
         Header(character.name),
         str(character.rarity) + " star character",
+        LineBreak(),
         "Element: " + character.element,
+        LineBreak(),
         "Weapon: " + character.weapon,
-
+    ] + navigation(
         Button("View Base Stats", "baseStatsPage"),
         Button("View Talents", "talentsPage"),
-        Button("Back to Search", "index")
-    ])
+        Button("View Passives", "passivesPage"),
+        Button("View Constellations", "constellationsPage")
+    ))
 
 @route
 def baseStatsPage(state: State) -> Page:
@@ -1116,11 +1215,32 @@ def baseStatsPage(state: State) -> Page:
         Header("Level 100/100"),
         "HP: " + stats["hp"]["lv100/100"],
         "ATK: " + stats["atk"]["lv100/100"],
-        "DEF: " + stats["def"]["lv100/100"],
-        
-        Button("View Talents", "talentsPage", Argument("characterName", character.name)),      
-           Button("Back to Overview", "characterOverviewPage", Argument("characterName", character.name))
-    ])
+         "DEF: " + stats["def"]["lv100/100"],
+    ] + navigation(
+        Button("View Talents", "talentsPage"),
+        Button("View Passives", "passivesPage"),
+        Button("View Constellations", "constellationsPage"),
+        Button("Back to Overview", "characterOverviewPage")
+    ))
+
+@route
+def passivesPage(state: State) -> Page:
+    character = getCharacterByName(state.currentCharacter)
+    names = passiveNames[character.name]
+
+    content = [Header(character.name + " - Passives")]
+
+    for i in range(len(character.passives)):
+        content.append(Header(names[i], 2))
+        content.append(character.passives[i])
+
+    content += navigation(
+        Button("Back to Overview", "characterOverviewPage"),
+        Button("View Base Stats", "baseStatsPage"),
+        Button("View Talents", "talentsPage"),
+        Button("View Constellations", "constellationsPage")   # on passivesPage
+    )
+    return Page(state, content)
 
 @route
 def talentsPage(state: State) -> Page:
@@ -1137,10 +1257,13 @@ def talentsPage(state: State) -> Page:
 
         Header("Elemental Burst"),
         character.burst["talent info"],
-
+    
+    ] + navigation(
         Button("Back to Overview", "characterOverviewPage"),
-        Button("View Base Stats", "baseStatsPage")
-    ])
+        Button("View Base Stats", "baseStatsPage"),
+        Button("View Passives", "passivesPage"),
+        Button("View Constellations", "constellationsPage")
+    ))
 
 #start_server(State("", [character.name for character in characters], "Enter a search!"))
 start_server(State("" , [character.name for character in characters], "Enter a search!"))
