@@ -14,6 +14,26 @@ set_site_information(
 hide_debug_information()
 set_website_framed(False)
 
+add_website_css("""
+.highlight-pyro    { background-color: #ffd0c2; }
+.highlight-hydro   { background-color: #c2e8ff; }
+.highlight-electro { background-color: #e4d1ff; }
+.highlight-cryo    { background-color: #dcf7ff; }
+.highlight-geo     { background-color: #ffeeb0; }
+.highlight-dendro  { background-color: #d8f5c0; }
+.highlight-anemo   { background-color: #c8f5e6; }
+
+[class*="highlight-"] {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+[class*="highlight-"], [class*="highlight-"] h1 {
+    color: #1e1e2e !important;
+}
+""")
+
 #Clroinde File
 
 clorindeNormals = {'name': 'Oath of the Hunting Shadow'
@@ -806,7 +826,6 @@ def mainPage(chars: list[Character]) -> str:
     print("---"*3)
     print("Filter by searching up 'element:...' or 'weapon:...'")
     print("Have multiple filters by seperating your filters with spaces")
-    print("(enter 'tutorial' for a tutorial")
     print("---"*3)
     return input("Search: ")
 
@@ -831,8 +850,6 @@ searchExample2 = searchExample.replace(": ", ":")
 searchExample3 = "weapons:  bow    ,    element:    electro  sangonomiya"
 
 def cleanUpSearch (userInput: str) -> list[str]:
-    if userInput.lower().strip() == 'tutorial':
-        return ['tutorial']
     
     searchTermList = []
     
@@ -1050,11 +1067,18 @@ class State:
     query: str
     results: list[str]
     message: str
+    currentCharacter: str
 
 def getCharacterByName(fullName: str) -> Character:
     for character in characters:
         if character.name == fullName:
             return character
+
+def styledName(character: Character):
+    return Span(character.name, classes="highlight-" + character.element)
+
+def styledHeader(character: Character, text: str):
+    return Div(Header(text), classes="highlight-" + character.element)
 
 def navigation(*buttons) -> list:
     content = [LineBreak()]            # new line after the page text
@@ -1072,7 +1096,7 @@ def index(state: State) -> Page:
     ]
 
     if state.results:
-        content.append(BulletedList(state.results))
+        content.append(BulletedList([styledName(getCharacterByName(name)) for name in state.results]))
     else:
         content.append("No characters are available with the current filters/input. Press the 'Reset Filters' button to see all characters again.")
 
@@ -1101,7 +1125,7 @@ def constellationsPage(state: State) -> Page:
     character = getCharacterByName(state.currentCharacter)
     names = constellationNames[character.name]
 
-    content = [Header(character.name + " - Constellations")]
+    content = [styledHeader(character, character.name + " - Constellations")]
 
     for i in range(len(character.consetllationEffect)):
         content.append(Header("C" + str(i + 1) + ": " + names[i], 2))
@@ -1181,7 +1205,7 @@ def search(state: State, query: str) -> Page:
 def characterOverviewPage(state: State) -> Page:
     character = getCharacterByName(state.currentCharacter)
     return Page(state, [
-        Header(character.name),
+        styledHeader(character, character.name),
         str(character.rarity) + " star character",
         LineBreak(),
         "Element: " + character.element,
@@ -1200,7 +1224,7 @@ def baseStatsPage(state: State) -> Page:
     stats = character.baseStats
 
     return Page(state, [
-        Header(character.name + " - Base Stats"),
+        styledHeader(character, character.name + " - Base Stats"),
 
         Header("Level 80/90"),
         "HP: " + stats["hp"]["lv80/90"],
@@ -1228,7 +1252,7 @@ def passivesPage(state: State) -> Page:
     character = getCharacterByName(state.currentCharacter)
     names = passiveNames[character.name]
 
-    content = [Header(character.name + " - Passives")]
+    content = [styledHeader(character, character.name + " - Passives")]
 
     for i in range(len(character.passives)):
         content.append(Header(names[i], 2))
@@ -1247,7 +1271,7 @@ def talentsPage(state: State) -> Page:
     character = getCharacterByName(state.currentCharacter)
 
     return Page(state, [
-        Header(character.name + " - Talents"),
+        styledHeader(character, character.name + " - Talents"),
 
         Header("Normal Attack"),
         character.normals["talent info"],
@@ -1266,4 +1290,4 @@ def talentsPage(state: State) -> Page:
     ))
 
 #start_server(State("", [character.name for character in characters], "Enter a search!"))
-start_server(State("" , [character.name for character in characters], "Enter a search!"))
+start_server(State("", [c.name for c in characters], "Enter a search!", ""))\
