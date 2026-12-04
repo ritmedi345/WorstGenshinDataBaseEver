@@ -1290,4 +1290,4 @@ def talentsPage(state: State) -> Page:
     ))
 
 #start_server(State("", [character.name for character in characters], "Enter a search!"))
-start_server(State("", [c.name for c in characters], "Enter a search!", ""))\
+start_server(State("", [c.name for c in characters], "Enter a search!", ""))
