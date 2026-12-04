@@ -1,0 +1,19 @@
+//style.css
+
+.highlight-pyro    { background-color: #ffd0c2; }
+.highlight-hydro   { background-color: #c2e8ff; }
+.highlight-electro { background-color: #e4d1ff; }
+.highlight-cryo    { background-color: #dcf7ff; }
+.highlight-geo     { background-color: #ffeeb0; }
+.highlight-dendro  { background-color: #d8f5c0; }
+.highlight-anemo   { background-color: #c8f5e6; }
+
+[class*="highlight-"], [class*="highlight-"] h1 {
+    color: #1e1e2e !important;
+}
+
+[class*="highlight-"] {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
