@@ -5,7 +5,7 @@ from drafter import *
 
 set_website_title("Genshin Database Prototype")
 set_site_information(
-    author="PloopyDopoy",
+    author="Rithwik Medisetti",
     description="Filter through a small (very small) selection of genshin characters!",
     sources="Thanks to the Drafter docs and my study group.",
     planning=["plan.pdf", "design.pdf"],
